@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JpInput | 日本語フォームの入力ゆれを、属性だけで整えるライブラリ</title><meta name="description" content="全角英数、半角カナ、ばらばらなハイフンを、欄を離れたときに直します。入力チェック、Enterでの誤送信対策、二重送信の防止もまとめて付けられます。"><link rel="canonical" href="https://monou-jp.github.io/jpinput/">
+<meta property="og:type" content="website"><meta property="og:title" content="JpInput | 日本語フォームの入力ゆれを、属性だけで整えるライブラリ"><meta property="og:description" content="全角英数、半角カナ、ばらばらなハイフンを、欄を離れたときに直します。入力チェック、Enterでの誤送信対策、二重送信の防止もまとめて付けられます。"><meta property="og:url" content="https://monou-jp.github.io/jpinput/"><meta property="og:image" content="https://monou-jp.github.io/jpinput/img/og.png"><meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--ink:#1b2a36;--sub:#526371;--line:#d3dbe2;--soft:#f3f6f8;--key:#0b5c7a}*{box-sizing:border-box}html{scroll-padding-top:1rem}
+body{margin:0;color:var(--ink);background:#fff;font:16px/1.8 "Hiragino Sans","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif}.w{max-width:72rem;margin:0 auto;padding:0 1.25rem}
+.top{background:var(--key);color:#fff;padding:2.75rem 0 2.25rem}.top h1{margin:0;font:700 2.5rem/1.2 Consolas,Menlo,monospace}.top p{margin:.6rem 0 0;max-width:46em}.top .t{font-size:1.2rem;font-weight:700}.top .meta{font-size:.92rem;opacity:.9}.top nav{margin-top:1rem;display:flex;flex-wrap:wrap;gap:.4rem 1.4rem}.top a{color:#fff}
+.lay{display:grid;grid-template-columns:11rem minmax(0,1fr);gap:2.5rem}.toc{position:sticky;top:1rem;align-self:start;margin-top:3rem;display:flex;flex-direction:column;gap:.35rem;font-size:.95rem}.toc a,main a,footer a{color:var(--key)}.toc a{text-decoration:none}.toc a:hover{text-decoration:underline}
+h2{font-size:1.45rem;line-height:1.4;margin:3rem 0 .9rem}li{margin:.3rem 0}pre{margin:0;padding:.8rem 1rem;background:#16222c;color:#e8eef3;overflow:auto;border-radius:.45rem;font:.88rem/1.7 Consolas,Menlo,monospace}code{font-family:Consolas,Menlo,monospace}:not(pre)>code{background:var(--soft);padding:.1em .35em;border-radius:.25em;overflow-wrap:anywhere}
+.scroll,.shot{overflow-x:auto}.flow{width:100%;min-width:42rem;display:block}figure{margin:0 0 2rem}figcaption{font-weight:700;margin-bottom:.5rem}.shot img{display:block;max-width:100%;height:auto}
+dl{margin:0;border-top:1px solid var(--line)}dl div{display:grid;grid-template-columns:14rem 1fr;gap:1rem;padding:.65rem 0;border-bottom:1px solid var(--line)}dt{font-weight:700}dd{margin:0}.cmds p{margin:0 0 .3rem}.cmds>div{margin-bottom:1.1rem}
+footer{margin-top:4rem!important;padding-top:1.5rem!important;padding-bottom:2.5rem!important;border-top:1px solid var(--line);color:var(--sub)}a:focus-visible{outline:3px solid #f0a500;outline-offset:2px}
+@media(max-width:52rem){.lay{display:block}.toc{position:static;margin-top:1.5rem;flex-direction:row;flex-wrap:wrap;gap:.3rem 1rem}dl div{grid-template-columns:1fr;gap:0}.shot img{max-width:none;width:46rem}.top h1{font-size:2rem}}
+.demo{border:1px solid var(--line);border-radius:.5rem;margin:0 0 1.5rem;overflow:hidden}.demo>div{padding:1.25rem}.demo>.live{border-top:1px solid var(--line)}
+.demo p{margin:.2rem 0 .8rem}.demo>div>:last-child{margin-bottom:0}
+table{border-collapse:collapse;width:100%;font-size:.95rem;margin:0 0 1rem}th,td{border:1px solid var(--line);padding:.45rem .6rem;text-align:left;vertical-align:top}th{background:var(--soft)}
+.scroll{overflow-x:auto}.live label{display:block;margin:0 0 .8rem;font-weight:700}.live input:not([type=checkbox]):not([type=file]):not([type=hidden]):not(.warekiinput-pick),.live textarea,.live select{display:block;width:100%;max-width:26rem;font:inherit;padding:.45rem .6rem;border:1px solid #8a95a3;border-radius:.35rem;background:#fff;color:inherit}
+.live input,.live textarea,.live select{font-weight:400!important}.chips{margin-top:.9rem}.live textarea{max-width:none}.live fieldset{border:1px solid var(--line);border-radius:.35rem;margin:0 0 .8rem}.live fieldset label{display:inline-block;font-weight:400;margin-right:1rem}
+.live [aria-invalid=true]{border-color:#b3261e!important}
+.live>button,.live form>button,.ctl button,.chips button{font:inherit;padding:.4rem 1rem;border:1px solid var(--key);background:var(--key);color:#fff;border-radius:.35rem;cursor:pointer;margin:0 .3rem .4rem 0}.chips button,.ctl button{background:#fff;color:var(--key)}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid #f0a500;outline-offset:2px}
+.ctl{display:flex;flex-wrap:wrap;gap:.3rem 1rem;align-items:end;margin-top:1rem!important}.ctl label{margin:0}.err{color:#b3261e;font-weight:700}
+output{display:block;white-space:pre-wrap;font-family:Consolas,Menlo,monospace;font-size:.9rem}
+.sheet{border:1px dashed var(--line);padding:1rem;margin-top:.8rem}
+.demo pre{border-radius:0}.start li{margin:.8rem 0}
+.demo h3{font-size:1.15rem;margin:0 0 .3rem}.demo .flow{min-width:0}.live .sheet button,.live li button{font:inherit;padding:.25rem .8rem;border:1px solid var(--key);background:#fff;color:var(--key);border-radius:.35rem;cursor:pointer}
+.top h1{font-family:inherit}.shot.js img{border:1px solid var(--line);border-radius:.5rem}.shot.js img{max-width:100%;width:auto}</style>
+<script>document.addEventListener('DOMContentLoaded',function(){var f=document.getElementById('f');document.getElementById('all').onclick=function(){JpInput.apply()};
+f.addEventListener('submit',function(e){e.preventDefault();document.getElementById('o').textContent=JSON.stringify(Object.fromEntries(new FormData(f)),null,1)});});</script>
+<script src="jpinput.js" defer></script></head><body>
+<header class="top"><div class="w"><h1>JpInput</h1><p class="t">日本語フォームの入力ゆれを、属性だけで整えるライブラリ</p><p>全角英数、半角カナ、ばらばらなハイフンを、欄を離れたときに直します。入力チェック、Enterでの誤送信対策、二重送信の防止もまとめて付けられます。</p><p class="meta">依存ライブラリなし / 1ファイル（圧縮版 約9KB） / BSD 3-Clause</p><nav><a href="#demo">この場で試す</a><a href="https://github.com/monou-jp/jpinput">GitHub</a><a href="jpinput.min.js" download>圧縮版をダウンロード</a></nav></div></header>
+<div class="w lay"><nav class="toc" aria-label="目次"><a href="#use">こんなときに</a><a href="#flow">使い方の流れ</a><a href="#demo">試す</a><a href="#screen">画面の例</a><a href="#feat">できること</a><a href="#start">導入のしかた</a><a href="#options">指定できる項目</a><a href="#api">JavaScript から使う</a><a href="#notes">注意点</a><a href="#env">動作環境</a></nav><main>
+<h2 id="use">こんなときに</h2><ul><li>申込みフォームに、全角の電話番号や半角カナが届いて困っている</li><li>取り込み先のシステムが、決まった形しか受け付けない</li><li>Enter を押しただけで送信されてしまうのを防ぎたい</li><li>送信ボタンの連打で、同じ申込みが2件届くのを防ぎたい</li></ul>
+<h2 id="flow">使い方の流れ</h2><div class="scroll"><img class="flow" src="img/flow.svg" alt="読み込む（jpinput.js を置き、script を1行足す） → 種類を書く（欄に data-jpinput=&quot;tel&quot; のように書く） → 自動で整う（欄を離れたときに形がそろう）"></div>
+<h2 id="demo">試す</h2><section class="demo"><div><h3>申込みフォーム</h3><p>全角やカナ混じりで入力して、次の欄へ移ってみてください。Enterで次の欄に進みます。</p></div><div class="live"><form id="f" data-jpinput-enter="next" data-jpinput-once="3">
+  <label>氏名<input name="name" data-jpinput="name" value="ﾔﾏﾀﾞ  太郎"></label>
+  <label>フリガナ<input name="kana" data-jpinput="kana" data-jpinput-check="katakana" value="やまだ ﾀﾛｳ"></label>
+  <label>電話番号<input name="tel" data-jpinput="tel" data-jpinput-check="tel" value="０９０１２３４５６７８"></label>
+  <label>郵便番号<input name="zip" data-jpinput="zip" data-jpinput-check="zip" value="〒６６９ー２３９７"></label>
+  <label>金額<input name="price" data-jpinput="comma" data-jpinput-check="number" value="￥１２８００円"></label>
+  <label>登録番号<input name="inv" data-jpinput="code nohyphen upper" data-jpinput-check="invoice" value="ｔ７０００－０１２０５０００２"></label>
+  <button>この内容で送信</button>
+</form>
+<p class="ctl"><button type="button" id="all">すべての欄をいま整える</button></p><output id="o"></output></div><pre><code>&lt;form id=&quot;f&quot; data-jpinput-enter=&quot;next&quot; data-jpinput-once=&quot;3&quot;&gt;
+  &lt;label&gt;氏名&lt;input name=&quot;name&quot; data-jpinput=&quot;name&quot; value=&quot;ﾔﾏﾀﾞ  太郎&quot;&gt;&lt;/label&gt;
+  &lt;label&gt;フリガナ&lt;input name=&quot;kana&quot; data-jpinput=&quot;kana&quot; data-jpinput-check=&quot;katakana&quot; value=&quot;やまだ ﾀﾛｳ&quot;&gt;&lt;/label&gt;
+  &lt;label&gt;電話番号&lt;input name=&quot;tel&quot; data-jpinput=&quot;tel&quot; data-jpinput-check=&quot;tel&quot; value=&quot;０９０１２３４５６７８&quot;&gt;&lt;/label&gt;
+  &lt;label&gt;郵便番号&lt;input name=&quot;zip&quot; data-jpinput=&quot;zip&quot; data-jpinput-check=&quot;zip&quot; value=&quot;〒６６９ー２３９７&quot;&gt;&lt;/label&gt;
+  &lt;label&gt;金額&lt;input name=&quot;price&quot; data-jpinput=&quot;comma&quot; data-jpinput-check=&quot;number&quot; value=&quot;￥１２８００円&quot;&gt;&lt;/label&gt;
+  &lt;label&gt;登録番号&lt;input name=&quot;inv&quot; data-jpinput=&quot;code nohyphen upper&quot; data-jpinput-check=&quot;invoice&quot; value=&quot;ｔ７０００－０１２０５０００２&quot;&gt;&lt;/label&gt;
+  &lt;button&gt;この内容で送信&lt;/button&gt;
+&lt;/form&gt;</code></pre></section>
+<section class="demo"><div><h3>幅で数える文字数制限</h3><p>全角10文字・半角20文字までの欄です。</p></div><div class="live"><label>摘要<input data-jpinput="fullkana trim" data-jpinput-maxwidth="20" data-jpinput-error="#e" value="4月分システム保守料として"></label>
+<p id="e" class="err" aria-live="polite"></p>
+</div><pre><code>&lt;label&gt;摘要&lt;input data-jpinput=&quot;fullkana trim&quot; data-jpinput-maxwidth=&quot;20&quot; data-jpinput-error=&quot;#e&quot; value=&quot;4月分システム保守料として&quot;&gt;&lt;/label&gt;
+&lt;p id=&quot;e&quot; class=&quot;err&quot; aria-live=&quot;polite&quot;&gt;&lt;/p&gt;</code></pre></section>
+
+<h2 id="screen">画面の例</h2><figure><figcaption>入力した直後</figcaption><div class="shot js"><img src="img/before.png" alt="入力した直後" loading="lazy"></div></figure><figure><figcaption>欄を離れたあと</figcaption><div class="shot js"><img src="img/after.png" alt="欄を離れたあと" loading="lazy"></div></figure>
+<h2 id="feat">できること</h2><ul><li><code>data-jpinput="tel"</code> のように、変換の種類を書くだけ</li><li>入力中は書き換えないので、カーソルが飛ばずIMEの変換も壊れない</li><li>カナの長音「ー」は残し、数字の間の「ー」だけハイフンに直す</li><li>電話・郵便番号・メール・カナ・法人番号・インボイス登録番号のチェック</li><li>「全角20文字・半角40文字」のような幅での文字数制限</li><li>Enterで次の欄へ進む、Enterでは送信しない、の切り替え</li><li>二重送信の防止（通信エラー時は自動で解除）</li></ul>
+<h2 id="start">導入のしかた</h2><ol class="start"><li><a href="jpinput.min.js" download>jpinput.min.js</a> をダウンロードして、サイトの中に置く</li><li>HTML に次のように書く（ファイル名は、置いたものに合わせる）</li></ol><pre class="solo"><code>&lt;form data-jpinput-enter=&quot;next&quot; data-jpinput-once&gt;
+  &lt;input name=&quot;kana&quot; data-jpinput=&quot;kana&quot; data-jpinput-check=&quot;katakana&quot;&gt;
+  &lt;input name=&quot;tel&quot;  data-jpinput=&quot;tel&quot;  data-jpinput-check=&quot;tel&quot;&gt;
+  &lt;input name=&quot;zip&quot;  data-jpinput=&quot;zip&quot;  data-jpinput-check=&quot;zip&quot;&gt;
+  &lt;button&gt;送信&lt;/button&gt;
+&lt;/form&gt;
+&lt;script src=&quot;jpinput.js&quot; defer&gt;&lt;/script&gt;</code></pre>
+<p>ファイルを置かずに、CDN から読み込むこともできます。業務システムや、外部に接続できない環境では、ファイルを置く方法を使ってください。</p><pre class="solo"><code>&lt;script src=&quot;https://cdn.jsdelivr.net/gh/monou-jp/jpinput@1.0.0/jpinput.min.js&quot; defer&gt;&lt;/script&gt;</code></pre>
+<h2 id="options">指定できる項目</h2><div class="scroll"><table><thead><tr><th>指定</th><th>既定値</th><th>内容</th></tr></thead><tbody><tr><td><code>data-jpinput</code></td><td>なし</td><td>変換。空白で区切ると順番にかける</td></tr><tr><td><code>data-jpinput-check</code></td><td>なし</td><td>チェック: <code>tel</code> <code>zip</code> <code>email</code> <code>katakana</code> <code>hiragana</code> <code>number</code> <code>houjin</code> <code>invoice</code></td></tr><tr><td><code>data-jpinput-maxwidth</code></td><td>なし</td><td>半角=1、全角=2 で数えた上限</td></tr><tr><td><code>data-jpinput-message</code></td><td>なし</td><td>エラー文の上書き</td></tr><tr><td><code>data-jpinput-error</code></td><td>なし</td><td>エラー文を出す要素のセレクタ</td></tr><tr><td><code>data-jpinput-enter</code>（form）</td><td>なし</td><td><code>next</code>: 次の欄へ / <code>none</code>: 何もしない</td></tr><tr><td><code>data-jpinput-ime</code>（form）</td><td>なし</td><td>変換確定のEnterを、ほかのスクリプトに渡さない</td></tr><tr><td><code>data-jpinput-once</code>（form）</td><td><code>15</code></td><td>二重送信を防ぐ。値は自動解除までの秒数</td></tr></tbody></table></div>
+<h2 id="api">JavaScript から使う</h2><pre class="solo"><code>JpInput.convert(&#x27;０９０ー１２３４ー５６７８&#x27;, &#x27;tel&#x27;);   // &#x27;090-1234-5678&#x27;
+JpInput.check(&#x27;T123&#x27;, &#x27;invoice&#x27;);                 // エラー文（問題なければ &#x27;&#x27;）
+JpInput.width(&#x27;山田ｶﾅ&#x27;);                          // 6
+JpInput.pipes.mycode = s =&gt; s.replace(/^A-/, &#x27;&#x27;); // 変換を追加</code></pre><p><strong>使える変換</strong></p>
+<div class="scroll"><table><thead><tr><th>名前</th><th>内容</th></tr></thead><tbody><tr><td><code>half</code> / <code>full</code></td><td>全角英数記号→半角 / 半角→全角</td></tr><tr><td><code>fullkana</code> / <code>halfkana</code></td><td>半角カナ→全角 / 全角カナ→半角</td></tr><tr><td><code>katakana</code> / <code>hiragana</code></td><td>ひらがな→カタカナ / カタカナ→ひらがな</td></tr><tr><td><code>hyphen</code> / <code>nohyphen</code></td><td>いろいろな横棒を半角ハイフンに統一 / 取り除く</td></tr><tr><td><code>tel</code> / <code>zip</code> / <code>email</code></td><td>電話 / 郵便番号 / メール向けの整形</td></tr><tr><td><code>number</code> / <code>comma</code> / <code>digits</code></td><td>数値だけにする / 3桁区切り / 数字以外を除く</td></tr><tr><td><code>trim</code> / <code>space</code> / <code>fullspace</code> / <code>nospace</code></td><td>前後の空白を除く / 空白を半角1つ / 全角1つ / すべて除く</td></tr><tr><td><code>upper</code> / <code>lower</code> / <code>oneline</code> / <code>nokishu</code></td><td>大文字 / 小文字 / 改行を空白に / 機種依存文字の置き換え</td></tr><tr><td><code>name</code> / <code>kana</code> / <code>address</code> / <code>code</code></td><td>よく使う組み合わせ（氏名 / フリガナ / 住所 / 番号）</td></tr></tbody></table></div>
+<h2 id="notes">注意点</h2><ul><li><strong>固定電話の市外局番は、区切りを推測しません。</strong> 桁数が地域で違うためです。03・06・携帯・050・0120・0570・0800・0990 は自動で区切り、それ以外は入力されたハイフンを残します。</li><li><code>type="number"</code> や <code>type="date"</code> の欄では動きません。数字の欄は <code>type="text" inputmode="numeric"</code> にしてください。</li><li>法人番号は検査数字まで、インボイス登録番号は形だけを確認します。実在するかどうかは確認しません。</li><li>ブラウザ側の処理は回避できます。サーバ側のチェックも必ず行ってください。</li><li>フリガナの自動入力は含みません。必要なら vanilla-autokana などと併用できます。</li></ul>
+<h2 id="env">動作環境</h2><p>Chrome・Edge・Firefox・Safari の最近の版を想定しています。Internet Explorer では動きません。動作確認は Chromium で行っています。ほかのブラウザで使う場合は、公開前に確認してください。</p>
+</main></div><footer class="w"><p>BSD 3-Clause License / 制作: <a href="https://monou.jp">門王</a></p></footer></body></html>

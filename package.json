@@ -1,0 +1,22 @@
+{
+  "name": "jpinput",
+  "version": "1.0.0",
+  "description": "日本語フォームの入力ゆれを、属性だけで整えるライブラリ",
+  "main": "jpinput.js",
+  "unpkg": "jpinput.min.js",
+  "jsdelivr": "jpinput.min.js",
+  "files": [
+    "jpinput.js",
+    "jpinput.min.js"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/monou-jp/jpinput.git"
+  },
+  "homepage": "https://monou-jp.github.io/jpinput/",
+  "author": "門王 (https://monou.jp)",
+  "license": "BSD-3-Clause"
+}
