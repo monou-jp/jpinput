@@ -1,1 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 170" role="img" font-family="'Hiragino Sans','Noto Sans JP','Noto Sans CJK JP',Meiryo,sans-serif"><title>使い方の流れ: 読み込む → 種類を書く → 自動で整う</title><rect width="960" height="170" fill="#fff"/><rect x="10" y="10" width="280" height="150" rx="8" fill="#eef5f8" stroke="#0b5c7a" stroke-width="1.5"/><circle cx="42" cy="45" r="16" fill="#0b5c7a"/><text x="42" y="51" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">1</text><text x="70" y="52" font-size="20" font-weight="700" fill="#1b2a36">読み込む</text><text x="28" y="92" font-size="16" fill="#1b2a36">jpinput.js を置き、script を1</text><text x="28" y="118" font-size="16" fill="#1b2a36">行足す</text><path d="M298 85h22m-8 -7l8 7l-8 7" fill="none" stroke="#0b5c7a" stroke-width="2.5"/><rect x="330" y="10" width="280" height="150" rx="8" fill="#eef5f8" stroke="#0b5c7a" stroke-width="1.5"/><circle cx="362" cy="45" r="16" fill="#0b5c7a"/><text x="362" y="51" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">2</text><text x="390" y="52" font-size="20" font-weight="700" fill="#1b2a36">種類を書く</text><text x="348" y="92" font-size="16" fill="#1b2a36">欄に data-jpinput=&quot;tel&quot; のよう</text><text x="348" y="118" font-size="16" fill="#1b2a36">に書く</text><path d="M618 85h22m-8 -7l8 7l-8 7" fill="none" stroke="#0b5c7a" stroke-width="2.5"/><rect x="650" y="10" width="280" height="150" rx="8" fill="#eef5f8" stroke="#0b5c7a" stroke-width="1.5"/><circle cx="682" cy="45" r="16" fill="#0b5c7a"/><text x="682" y="51" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">3</text><text x="710" y="52" font-size="20" font-weight="700" fill="#1b2a36">自動で整う</text><text x="668" y="92" font-size="16" fill="#1b2a36">欄を離れたときに形がそろう</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 180" role="img" font-family="'Hiragino Sans','Noto Sans JP','Noto Sans CJK JP','Yu Gothic UI',Meiryo,sans-serif">
+  <title>使い方の流れ: 1 読み込む → 2 種類を書く → 3 自動で整う</title>
+  <rect width="960" height="180" fill="#fff"/>
+  <g>
+    <rect x="10" y="10" width="280" height="160" rx="10" fill="#eef5f8" stroke="#0b5c7a" stroke-width="1.5"/>
+    <circle cx="44" cy="46" r="17" fill="#0b5c7a"/><text x="44" y="52" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">1</text>
+    <text x="72" y="53" font-size="21" font-weight="700" fill="#1b2a36">読み込む</text>
+    <text x="30" y="96" font-size="16" fill="#1b2a36">script タグを1行足す</text>
+    <rect x="30" y="114" width="240" height="34" rx="5" fill="#16222c"/>
+    <text x="42" y="136" font-size="14" font-family="Consolas,Menlo,monospace" fill="#e8eef3">&lt;script src="jpinput.js"&gt;</text>
+  </g>
+  <path d="M298 90h22m-8 -7l8 7l-8 7" fill="none" stroke="#0b5c7a" stroke-width="2.5"/>
+  <g>
+    <rect x="330" y="10" width="280" height="160" rx="10" fill="#eef5f8" stroke="#0b5c7a" stroke-width="1.5"/>
+    <circle cx="364" cy="46" r="17" fill="#0b5c7a"/><text x="364" y="52" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">2</text>
+    <text x="392" y="53" font-size="21" font-weight="700" fill="#1b2a36">種類を書く</text>
+    <text x="350" y="96" font-size="16" fill="#1b2a36">入力欄に属性を足す</text>
+    <rect x="350" y="114" width="240" height="34" rx="5" fill="#16222c"/>
+    <text x="362" y="136" font-size="14" font-family="Consolas,Menlo,monospace" fill="#e8eef3">data-jpinput="tel"</text>
+  </g>
+  <path d="M618 90h22m-8 -7l8 7l-8 7" fill="none" stroke="#0b5c7a" stroke-width="2.5"/>
+  <g>
+    <rect x="650" y="10" width="300" height="160" rx="10" fill="#eef5f8" stroke="#0b5c7a" stroke-width="1.5"/>
+    <circle cx="684" cy="46" r="17" fill="#0b5c7a"/><text x="684" y="52" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">3</text>
+    <text x="712" y="53" font-size="21" font-weight="700" fill="#1b2a36">自動で整う</text>
+    <text x="670" y="96" font-size="16" fill="#1b2a36">欄を離れたときに形がそろう</text>
+    <text x="670" y="134" font-size="15" fill="#526371">０９０１２３４５６７８</text>
+    <text x="670" y="158" font-size="15" font-weight="700" fill="#0b5c7a">→ 090-1234-5678</text>
+  </g>
+</svg>

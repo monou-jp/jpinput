@@ -1,0 +1,16 @@
+name: 機能の提案
+description: 新しい変換・検査・属性などの提案
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: 困っていること
+      description: どんな入力フォームで、何に困っているか
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: 提案
+      description: 例えば、入力と期待する結果

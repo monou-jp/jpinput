@@ -1,0 +1,36 @@
+name: 不具合の報告
+description: 期待どおりに変換・検査されない、動かないなど
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: 起きたこと
+      description: 入力した値、期待した結果、実際の結果を書いてください
+      placeholder: |
+        入力: ０９０ー１２３４ー５６７８
+        期待: 090-1234-5678
+        実際: ...
+    validations:
+      required: true
+  - type: textarea
+    id: html
+    attributes:
+      label: 使った HTML（属性）
+      render: html
+      placeholder: <input data-jpinput="tel" data-jpinput-check="tel">
+  - type: input
+    id: browser
+    attributes:
+      label: ブラウザと版
+      placeholder: Chrome 140 / Windows 11
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: JpInput の版
+      placeholder: 1.1.0
+  - type: markdown
+    attributes:
+      value: 脆弱性は、ここではなく SECURITY.md の方法で非公開でお知らせください。

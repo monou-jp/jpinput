@@ -1,3 +1,8 @@
 * text=auto eol=lf
 *.bat text eol=crlf
 *.png binary
+*.jpg binary
+# 生成物は差分を折りたたみ、言語の集計から除く
+dist/** linguist-generated=true
+docs/jpinput.js linguist-generated=true
+docs/jpinput.min.js linguist-generated=true

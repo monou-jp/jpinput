@@ -1,2 +1,28 @@
-.idea/
+# 依存
 node_modules/
+
+# npm pack の出力・ログ
+*.tgz
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.npm/
+
+# テスト・カバレッジ
+coverage/
+.nyc_output/
+
+# 環境変数
+.env
+.env.*
+
+# エディタ・IDE
+.idea/
+.vscode/
+*.swp
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini

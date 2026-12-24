@@ -1,22 +1,55 @@
 {
   "name": "jpinput",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "日本語フォームの入力ゆれを、属性だけで整えるライブラリ",
-  "main": "jpinput.js",
-  "unpkg": "jpinput.min.js",
-  "jsdelivr": "jpinput.min.js",
-  "files": [
-    "jpinput.js",
-    "jpinput.min.js"
+  "keywords": [
+    "japanese",
+    "form",
+    "input",
+    "validation",
+    "zenkaku",
+    "hankaku",
+    "katakana",
+    "ime",
+    "normalize",
+    "全角",
+    "半角",
+    "入力チェック"
   ],
+  "main": "dist/jpinput.js",
+  "types": "dist/jpinput.d.ts",
+  "unpkg": "dist/jpinput.min.js",
+  "jsdelivr": "dist/jpinput.min.js",
+  "exports": {
+    ".": {
+      "types": "./dist/jpinput.d.ts",
+      "default": "./dist/jpinput.js"
+    },
+    "./min": "./dist/jpinput.min.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": true,
   "scripts": {
-    "test": "node --test"
+    "build": "node scripts/build.js",
+    "check:build": "node scripts/build.js --check",
+    "test": "node --test",
+    "prepublishOnly": "npm test && npm run build"
   },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/monou-jp/jpinput.git"
   },
+  "bugs": {
+    "url": "https://github.com/monou-jp/jpinput/issues"
+  },
   "homepage": "https://monou-jp.github.io/jpinput/",
   "author": "門王 (https://monou.jp)",
-  "license": "BSD-3-Clause"
+  "license": "BSD-3-Clause",
+  "devDependencies": {
+    "jsdom": "^31.3.0",
+    "terser": "^5.51.4"
+  }
 }

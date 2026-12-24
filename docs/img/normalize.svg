@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 330" role="img" font-family="'Hiragino Sans','Noto Sans JP','Noto Sans CJK JP','Yu Gothic UI',Meiryo,sans-serif">
+  <title>ばらばらな入力が、JpInput を通ると決まった形にそろう</title>
+  <rect width="960" height="330" fill="#fff"/>
+  <text x="20" y="32" font-size="17" font-weight="700" fill="#526371">利用者の入力（ばらばら）</text>
+  <g font-size="17" fill="#1b2a36">
+    <rect x="20" y="48" width="330" height="44" rx="6" fill="#fdf1ef" stroke="#d9a39b"/><text x="36" y="77">０９０ー１２３４ー５６７８</text>
+    <rect x="20" y="104" width="330" height="44" rx="6" fill="#fdf1ef" stroke="#d9a39b"/><text x="36" y="133">〒１２３ー４５６７</text>
+    <rect x="20" y="160" width="330" height="44" rx="6" fill="#fdf1ef" stroke="#d9a39b"/><text x="36" y="189">やまだ ﾀﾛｳ</text>
+    <rect x="20" y="216" width="330" height="44" rx="6" fill="#fdf1ef" stroke="#d9a39b"/><text x="36" y="245">￥１，２８０円</text>
+    <rect x="20" y="272" width="330" height="44" rx="6" fill="#fdf1ef" stroke="#d9a39b"/><text x="36" y="301">令和6年4月1日</text>
+  </g>
+  <path d="M362 182h60" stroke="#0b5c7a" stroke-width="3" fill="none"/>
+  <rect x="425" y="140" width="130" height="84" rx="12" fill="#0b5c7a"/>
+  <text x="490" y="178" text-anchor="middle" font-size="20" font-weight="700" fill="#fff">JpInput</text>
+  <text x="490" y="204" text-anchor="middle" font-size="13" fill="#d7e8ef">欄を離れたとき</text>
+  <path d="M558 182h50m-10 -8l10 8l-10 8" stroke="#0b5c7a" stroke-width="3" fill="none"/>
+  <text x="620" y="32" font-size="17" font-weight="700" fill="#526371">送られるデータ（そろった形）</text>
+  <g font-size="17" fill="#1b2a36" font-family="Consolas,Menlo,'Noto Sans JP',monospace">
+    <rect x="620" y="48" width="320" height="44" rx="6" fill="#ecf6f0" stroke="#8fc3a3"/><text x="636" y="77">090-1234-5678</text>
+    <rect x="620" y="104" width="320" height="44" rx="6" fill="#ecf6f0" stroke="#8fc3a3"/><text x="636" y="133">123-4567</text>
+    <rect x="620" y="160" width="320" height="44" rx="6" fill="#ecf6f0" stroke="#8fc3a3"/><text x="636" y="189">ヤマダ　タロウ</text>
+    <rect x="620" y="216" width="320" height="44" rx="6" fill="#ecf6f0" stroke="#8fc3a3"/><text x="636" y="245">1,280</text>
+    <rect x="620" y="272" width="320" height="44" rx="6" fill="#ecf6f0" stroke="#8fc3a3"/><text x="636" y="301">2024-04-01</text>
+  </g>
+  <g font-size="13" fill="#526371" text-anchor="end">
+    <text x="930" y="76">tel</text><text x="930" y="132">zip</text><text x="930" y="188">kana</text><text x="930" y="244">comma</text><text x="930" y="300">date</text>
+  </g>
+</svg>

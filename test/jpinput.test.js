@@ -1,5 +1,5 @@
 const test = require('node:test'), assert = require('node:assert/strict');
-const J = require('../jpinput.js');
+const J = require('../src/jpinput.js');
 const eq = (v, s, e) => assert.equal(J.convert(v, s), e, v + ' / ' + s);
 
 test('全角・半角・カナ', () => {

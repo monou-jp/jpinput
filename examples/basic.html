@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JpInput の使用例</title>
+<style>
+  body { font: 16px/1.8 system-ui, "Hiragino Sans", "Noto Sans JP", Meiryo, sans-serif; max-width: 40rem; margin: 2rem auto; padding: 0 1rem; color: #1b2a36; }
+  label { display: block; margin: 0 0 1rem; font-weight: bold; }
+  input, textarea { display: block; width: 100%; box-sizing: border-box; font: inherit; font-weight: normal; padding: .4rem .6rem; border: 1px solid #8a95a3; border-radius: .3rem; }
+  [aria-invalid="true"] { border-color: #b3261e; }
+  .err { color: #b3261e; font-size: .9rem; margin: .2rem 0 0; min-height: 1.4em; }
+  .counter { font-weight: normal; font-size: .85rem; color: #526371; }
+  .counter[data-over] { color: #b3261e; font-weight: bold; }
+  form[aria-busy="true"] button { opacity: .5; cursor: progress; }
+  button { font: inherit; padding: .4rem 1.2rem; }
+  pre { background: #f3f6f8; padding: 1rem; white-space: pre-wrap; }
+</style>
+<!-- リポジトリを clone した場合は ../dist/jpinput.js を、ファイルだけ置く場合は置いた場所を指定します -->
+<script src="../dist/jpinput.js" defer></script>
+</head>
+<body>
+<h1>JpInput の使用例</h1>
+<p>全角や半角カナで入力して、次の欄へ移ってみてください。Enter で次の欄へ進みます。</p>
+
+<form id="form" data-jpinput-enter="next" data-jpinput-once="5" data-jpinput-ime>
+  <label>氏名
+    <input name="name" data-jpinput="name" required>
+  </label>
+  <label>フリガナ
+    <input name="kana" data-jpinput="kana" data-jpinput-check="katakana" data-jpinput-error="#kana-err" required>
+    <span class="err" id="kana-err"></span>
+  </label>
+  <label>電話番号
+    <input name="tel" data-jpinput="tel" data-jpinput-check="tel" data-jpinput-error="#tel-err" inputmode="tel">
+    <span class="err" id="tel-err"></span>
+  </label>
+  <label>郵便番号
+    <input name="zip" data-jpinput="zip" data-jpinput-check="zip" data-jpinput-error="#zip-err" inputmode="numeric">
+    <span class="err" id="zip-err"></span>
+  </label>
+  <label>メールアドレス
+    <input name="email" data-jpinput="email" data-jpinput-check="email" data-jpinput-error="#email-err">
+    <span class="err" id="email-err"></span>
+  </label>
+  <label>生年月日（和暦も可）
+    <input name="birth" data-jpinput="date" data-jpinput-check="date" data-jpinput-error="#birth-err" placeholder="例: 平成2年4月1日">
+    <span class="err" id="birth-err"></span>
+  </label>
+  <label>会社名（全角15文字・半角30文字まで） <span class="counter" id="company-count"></span>
+    <input name="company" data-jpinput="trim nokishu noemoji fullkana space" data-jpinput-maxwidth="30" data-jpinput-counter="#company-count" data-jpinput-error="#company-err">
+    <span class="err" id="company-err"></span>
+  </label>
+  <label>住所
+    <textarea name="address" rows="2" data-jpinput="address oneline"></textarea>
+  </label>
+  <button>送信</button>
+</form>
+
+<h2>送られるデータ</h2>
+<pre id="out">（送信するとここに表示されます。実際にはどこにも送りません）</pre>
+
+<script>
+  document.getElementById('form').addEventListener('submit', function (e) {
+    e.preventDefault();      // この例では送らずに表示だけする
+    document.getElementById('out').textContent = JSON.stringify(Object.fromEntries(new FormData(this)), null, 2);
+    var form = this;
+    setTimeout(function () { JpInput.release(form); }, 1000);
+  });
+</script>
+</body>
+</html>
